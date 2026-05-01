@@ -1,0 +1,154 @@
+.movie-card {
+  position: relative;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card);
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.movie-card--hovered {
+  transform: scale(1.04) translateY(-4px);
+  z-index: 10;
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(124,58,237,0.3);
+}
+
+.movie-card__thumb {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+}
+.movie-card__thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.movie-card--hovered .movie-card__thumb img { transform: scale(1.06); }
+
+.movie-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8,8,16,0.9) 0%, rgba(8,8,16,0.2) 50%, transparent 100%);
+}
+
+.movie-card__tags {
+  position: absolute;
+  top: 0.5rem; left: 0.5rem;
+  display: flex; gap: 0.3rem; flex-wrap: wrap;
+}
+.tag {
+  padding: 0.18rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tag--trending {
+  background: rgba(245,159,11,0.2);
+  color: var(--accent-gold);
+  border: 1px solid rgba(245,159,11,0.35);
+}
+.tag--new {
+  background: rgba(124,58,237,0.2);
+  color: #c4b5fd;
+  border: 1px solid rgba(124,58,237,0.35);
+}
+
+.movie-card__hover-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  opacity: 0;
+  transition: var(--transition);
+}
+.movie-card--hovered .movie-card__hover-content { opacity: 1; }
+
+.movie-card__play-btn {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  color: white;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  box-shadow: 0 4px 20px var(--accent-violet-glow);
+  padding-left: 3px;
+}
+.movie-card__play-btn:hover { transform: scale(1.1); background: #8b5cf6; }
+
+.movie-card__watchlist-btn,
+.movie-card__info-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.movie-card__watchlist-btn:hover,
+.movie-card__watchlist-btn.active {
+  background: rgba(124,58,237,0.4);
+  border-color: var(--accent-red);
+}
+.movie-card__info-btn:hover {
+  background: rgba(236,72,153,0.35);
+  border-color: var(--accent-rose);
+}
+
+.movie-card__progress {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(255,255,255,0.12);
+}
+.movie-card__progress-bar {
+  height: 100%;
+  background: var(--accent-red);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.movie-card__info { padding: 0.7rem 0.8rem 0.8rem; }
+
+.movie-card__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+}
+.movie-card__rating { color: var(--accent-gold); font-weight: 600; }
+
+.movie-card__genre { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+
+.genre-pill {
+  padding: 0.12rem 0.45rem;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  font-weight: 500;
+}

@@ -1,0 +1,92 @@
+.watchlist {
+  min-height: 100vh;
+  padding-top: 100px;
+  padding-bottom: 4rem;
+}
+
+.watchlist__header {
+  padding: 2rem 3rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.watchlist__title {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.watchlist__count { color: var(--text-secondary); font-size: 0.9rem; }
+
+.watchlist__clear {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+.watchlist__clear:hover { color: #f87171; border-color: rgba(248,113,113,0.4); }
+
+.watchlist__grid {
+  padding: 0 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+/* Empty state */
+.watchlist__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  text-align: center;
+}
+
+.watchlist__empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.4;
+}
+
+.watchlist__empty h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+}
+
+.watchlist__empty p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.watchlist__browse-btn {
+  padding: 0.7rem 1.8rem;
+  background: var(--accent-red);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  box-shadow: 0 4px 20px var(--accent-violet-glow);
+}
+.watchlist__browse-btn:hover {
+  background: #8b5cf6;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .watchlist__header { padding: 1.5rem; flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .watchlist__grid { padding: 0 1rem; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}

@@ -1,0 +1,9 @@
+.home {
+  background: var(--bg-primary);
+  min-height: 100vh;
+}
+
+.home__rows {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
